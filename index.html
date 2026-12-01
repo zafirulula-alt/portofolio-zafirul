@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>muhammad zafirul ula — Portofolio</title>
+  <!-- Google Fonts: Archivo Black (Judul Tebal) & Space Mono (Teks Deskripsi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- Font Awesome untuk Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Dekorasi Bintang Latar Belakang -->
+  <div class="bg-stars" aria-hidden="true">
+    <svg class="star star-1" viewBox="0 0 100 100"><polygon points="50,0 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35"/></svg>
+    <svg class="star star-2" viewBox="0 0 100 100"><polygon points="50,0 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35"/></svg>
+    <svg class="star star-3" viewBox="0 0 100 100"><polygon points="50,0 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35"/></svg>
+  </div>
+
+  <!-- Navigasi Antar Halaman -->
+  <header class="top-nav">
+    <div class="brand-badge">ZAFIRUL.ID</div>
+    <nav class="page-switcher" role="tablist">
+      <button class="nav-btn active" data-target="page-1" role="tab" aria-selected="true">
+        01. Tentang Saya
+      </button>
+      <button class="nav-btn" data-target="page-2" role="tab" aria-selected="false">
+        02. Contact Me
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== HALAMAN 1: PROFIL & BIODATA ==================== -->
+    <section id="page-1" class="page active">
+      <div class="hero-grid">
+        <!-- Kolom Kiri: Foto Gaya Stiker + Starburst Kuning Hijau -->
+        <div class="portrait-wrapper">
+          <!-- Bentuk Ledakan Belakang (SVG) -->
+          <svg class="burst-bg" viewBox="0 0 420 420" aria-hidden="true">
+            <!-- Lapisan Hijau -->
+            <polygon fill="#1dd162" points="45,80 145,125 160,20 225,115 340,65 290,175 405,215 295,260 355,365 235,310 185,405 145,305 35,345 105,235 15,180 115,165" />
+            <!-- Lapisan Kuning -->
+            <polygon fill="#ffe600" points="75,55 165,115 205,15 245,120 365,95 300,190 395,250 285,275 320,385 220,315 150,395 135,290 25,305 110,215 35,145 135,155" />
+          </svg>
+
+          <!-- Bingkai Foto Stiker Putih -->
+          <div class="sticker-frame">
+            <!-- Ganti 'foto-zafirul.jpg' dengan nama file fotomu -->
+            <img
+              src="foto-zafirul.jpg"
+              alt="Foto Zafirul"
+              onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22480%22 viewBox=%220 0 400 480%22><rect width=%22400%22 height=%22480%22 fill=%22%231e293b%22/><circle cx=%22200%22 cy=%22175%22 r=%2270%22 fill=%22%23ffe600%22/><path d=%22M90 420 C90 320, 310 320, 310 420%22 fill=%22%231dd162%22/><text x=%22200%22 y=%22455%22 fill=%22white%22 font-family=%22monospace%22 font-size=%2218%22 text-anchor=%22middle%22>Pasang Foto Kamu Di Sini</text></svg>'"
+            />
+          </div>
+
+          <span class="status-sticker">
+            <i class="fa-solid fa-heart-crack"></i> Status: Jomblo
+          </span>
+        </div>
+
+        <!-- Kolom Kanan: Hello! + Deskripsi Diri + Biodata -->
+        <div class="bio-content">
+          <h1 class="display-title">Hello!</h1>
+
+          <p class="bio-description">
+            Saya <strong>muhammad zafirul ula</strong>, mahasiswa aktif di <strong>Universitas Nahdlatul Ulama</strong> yang berasal dari <strong>Lombok</strong>. Saya memiliki semangat tinggi untuk terus belajar hal baru, mengeksplorasi dunia digital dan kreatif, serta terbuka untuk berteman maupun berkolaborasi dalam berbagai proyek menarik.
+          </p>
+
+          <!-- Grid Biodata -->
+          <div class="biodata-grid">
+            <div class="bio-card">
+              <span class="bio-label"><i class="fa-solid fa-user"></i> Nama Lengkap</span>
+              <span class="bio-value">muhammad zafirul ula</span>
+            </div>
+
+            <div class="bio-card">
+              <span class="bio-label"><i class="fa-solid fa-location-dot"></i> Asal</span>
+              <span class="bio-value">Lombok</span>
+            </div>
+
+            <div class="bio-card">
+              <span class="bio-label"><i class="fa-solid fa-cake-candles"></i> Tanggal Lahir</span>
+              <span class="bio-value">29 Mei 2007</span>
+            </div>
+
+            <div class="bio-card">
+              <span class="bio-label"><i class="fa-solid fa-hourglass-half"></i> Usia</span>
+              <span class="bio-value">19 Tahun</span>
+            </div>
+
+            <div class="bio-card full-width">
+              <span class="bio-label"><i class="fa-solid fa-graduation-cap"></i> Universitas</span>
+              <span class="bio-value">Universitas Nahdlatul Ulama</span>
+            </div>
+
+            <div class="bio-card full-width highlight-card">
+              <span class="bio-label"><i class="fa-solid fa-sparkles"></i> Status Hubungan</span>
+              <span class="bio-value">Jomblo (Siap Fokus Berkarya)</span>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn-primary" id="go-to-contact">
+              Hubungi Saya <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 2: CONTACT ME & SHOWCASE ==================== -->
+    <section id="page-2" class="page">
+      <div class="contact-header">
+        <h2 class="display-title">CONTACT ME!</h2>
+        <p class="bio-description">
+          Tertarik berdiskusi, mengajak kolaborasi proyek, atau sekadar menyapa sesama mahasiswa? Hubungi saya lewat salah satu kontak di bawah ini.
+        </p>
+      </div>
+
+      <div class="page2-grid">
+        <!-- Kolom Kiri: Daftar Kontak Utama (Sesuai Referensi Gambar) -->
+        <div class="contact-column">
+          <h3 class="section-heading">DIRECT CONTACT</h3>
+
+         <div class="contact-list">
+  <!-- 1. Email -->
+  <div class="contact-item">
+    <a
+      href="mailto:zafirul.@gmail.com"
+      class="contact-link"
+    >
+      <div class="contact-icon">
+        <i class="fa-regular fa-envelope"></i>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-type">Email</span>
+        <span class="contact-value">zafirul.@gmail.com</span>
+      </div>
+    </a>
+    <button
+      class="copy-btn"
+      data-copy="zafirul.@gmail.com"
+      title="Salin Email"
+    >
+      <i class="fa-regular fa-copy"></i>
+    </button>
+  </div>
+
+  <!-- 2. Instagram -->
+<div class="contact-item">
+  <a
+    href="https://www.instagram.com/zfrlla/"
+    target="_blank"
+    rel="noopener"
+    class="contact-link"
+  >
+    <div class="contact-icon">
+      <i class="fa-brands fa-instagram"></i>
+    </div>
+    <div class="contact-detail">
+      <span class="contact-type">Instagram</span>
+      <span class="contact-value">@zfrlla</span>
+    </div>
+  </a>
+  <button
+    class="copy-btn"
+    data-copy="@zfrlla"
+    title="Salin Username IG"
+  >
+    <i class="fa-regular fa-copy"></i>
+  </button>
+</div>
+
+  <!-- 3. Telepon / WhatsApp -->
+  <div class="contact-item">
+    <!-- Ganti 62895400839804 dengan nomor WA asli kamu (tanpa tanda + atau spasi) -->
+    <a
+      href="https://wa.me/62895400839804"
+      target="_blank"
+      rel="noopener"
+      class="contact-link"
+    >
+      <div class="contact-icon">
+        <i class="fa-brands fa-whatsapp"></i>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-type">Telepon / WhatsApp</span>
+        <span class="contact-value">+62 895-4008-39804</span>
+      </div>
+    </a>
+    <button
+      class="copy-btn"
+      data-copy="+62 895-4008-39804"
+      title="Salin Nomor"
+    >
+      <i class="fa-regular fa-copy"></i>
+    </button>
+  </div>
+</div>
+          <!-- Referensi Tambahan 1: Software & Skills (Seperti di Gambar Referensi) -->
+          <div class="skills-box">
+            <h3 class="section-heading">SOFTWARE & SKILLS</h3>
+            <div class="badge-group">
+              <span class="skill-pill"><i class="fa-brands fa-html5"></i> HTML & CSS</span>
+              <span class="skill-pill"><i class="fa-brands fa-js"></i> JavaScript</span>
+              <span class="skill-pill"><i class="fa-solid fa-pen-nib"></i> Canva / Desain</span>
+              <span class="skill-pill"><i class="fa-solid fa-camera"></i> Fotografi</span>
+              <span class="skill-pill"><i class="fa-solid fa-people-group"></i> Team Work</span>
+              <span class="skill-pill"><i class="fa-solid fa-people-group"></i> Tahfidz Qur'an</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Form Pesan Cepat ke WhatsApp + Highlight Karya -->
+        <div class="extra-column">
+          <h3 class="section-heading">KIRIM PESAN CEPAT</h3>
+          <form id="quick-message-form" class="message-card">
+            <label for="sender-name">Nama Kamu</label>
+            <input type="text" id="sender-name" placeholder="Contoh: Rina dari Mataram" required />
+
+            <label for="sender-topic">Keperluan</label>
+            <select id="sender-topic">
+              <option value="Kolaborasi Proyek">Kolaborasi Proyek / Tugas</option>
+              <option value="Kenalan & Networking">Kenalan & Networking</option>
+              <option value="Tanya-tanya">Tanya-tanya Seputar Kampus</option>
+            </select>
+
+            <label for="sender-msg">Pesan</label>
+            <textarea id="sender-msg" rows="3" placeholder="Tulis pesan singkat untuk Zafirul..." required></textarea>
+
+            <button type="submit" class="btn-whatsapp">
+              <i class="fa-brands fa-whatsapp"></i> Kirim via WhatsApp
+            </button>
+          </form>
+
+          <button class="btn-secondary" id="back-to-about">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Halaman 1
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notifikasi Toast saat Copy -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Berhasil disalin!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+:root {
+  --blue-bright: #0d6efd;
+  --blue-deep: #033285;
+  --yellow-pop: #ffe600;
+  --green-pop: #1dd162;
+  --white: #ffffff;
+  --dark-card: rgba(4, 24, 68, 0.55);
+  --font-display: 'Archivo Black', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-mono);
+  color: var(--white);
+  background: radial-gradient(circle at 25% 25%, #1677ff 0%, #0747b5 55%, #032b73 100%);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Dekorasi Bintang Kuning Melayang */
+.bg-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  fill: var(--yellow-pop);
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.25));
+  animation: floatStar 4s ease-in-out infinite;
+}
+
+.star-1 { width: 42px; top: 16%; left: 46%; }
+.star-2 { width: 54px; bottom: 10%; right: 12%; animation-delay: 1.5s; }
+.star-3 { width: 32px; top: 75%; left: 6%; animation-delay: 2.5s; }
+
+@keyframes floatStar {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50% { transform: translateY(-10px) rotate(12deg) scale(1.08); }
+}
+
+/* Navigasi Atas */
+.top-nav {
+  position: relative;
+  z-index: 10;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand-badge {
+  font-family: var(--font-display);
+  background: var(--yellow-pop);
+  color: #032b73;
+  padding: 0.45rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  box-shadow: 4px 4px 0 #021c4d;
+}
+
+.page-switcher {
+  display: flex;
+  gap: 0.65rem;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.35rem;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-btn {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--white);
+  transition: all 0.25s ease;
+}
+
+.nav-btn.active {
+  background: var(--white);
+  color: #04358c;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Container & Transisi Halaman */
+.container {
+  position: relative;
+  z-index: 5;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3.5rem;
+}
+
+.page {
+  display: none;
+  animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Halaman 1: Layout Grid */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+/* Bingkai Foto Stiker + Starburst */
+.portrait-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.burst-bg {
+  position: absolute;
+  width: 118%;
+  max-width: 460px;
+  z-index: 1;
+  animation: spinSlow 28s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.sticker-frame {
+  position: relative;
+  z-index: 2;
+  width: 290px;
+  height: 360px;
+  background: var(--white);
+  padding: 10px;
+  border-radius: 26px;
+  transform: rotate(-3deg);
+  box-shadow: 10px 12px 0 rgba(2, 24, 68, 0.45);
+  transition: transform 0.3s ease;
+}
+
+.sticker-frame:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.sticker-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+
+.status-sticker {
+  position: absolute;
+  bottom: 12px;
+  right: 18px;
+  z-index: 3;
+  background: var(--yellow-pop);
+  color: #032b73;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 3px solid var(--white);
+  box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.3);
+  transform: rotate(4deg);
+}
+
+/* Tipografi & Biodata */
+.display-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -1px;
+  text-shadow: 5px 5px 0 rgba(2, 26, 74, 0.5);
+  margin-bottom: 1rem;
+}
+
+.bio-description {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  color: #eef5ff;
+}
+
+.biodata-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.6rem;
+}
+
+.bio-card {
+  background: var(--dark-card);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  backdrop-filter: blur(6px);
+}
+
+.bio-card.full-width {
+  grid-column: span 2;
+}
+
+.bio-card.highlight-card {
+  border-color: var(--yellow-pop);
+  background: rgba(255, 230, 0, 0.14);
+}
+
+.bio-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--yellow-pop);
+  margin-bottom: 0.25rem;
+}
+
+.bio-value {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+/* Tombol */
+.btn-primary, .btn-whatsapp, .btn-secondary {
+  font-family: var(--font-display);
+  border: none;
+  padding: 0.85rem 1.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--yellow-pop);
+  color: #032b73;
+  box-shadow: 5px 5px 0 #021c4d;
+}
+
+.btn-primary:hover, .btn-whatsapp:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #021c4d;
+}
+
+.btn-whatsapp {
+  width: 100%;
+  justify-content: center;
+  background: var(--green-pop);
+  color: #032b73;
+  box-shadow: 5px 5px 0 #021c4d;
+  margin-top: 0.5rem;
+}
+
+.btn-secondary {
+  margin-top: 1rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  border: 2px solid var(--white);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+/* Halaman 2: Contact Me */
+.contact-header {
+  max-width: 720px;
+  margin-bottom: 1.75rem;
+}
+
+.page2-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 1rem;
+  color: var(--white);
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 1.8rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--dark-card);
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--white);
+  color: #04358c;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.contact-detail {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-type {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--yellow-pop);
+}
+
+.contact-detail a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  word-break: break-all;
+}
+
+.contact-detail a:hover {
+  text-decoration: underline;
+}
+
+.copy-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: var(--white);
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.copy-btn:hover {
+  background: var(--yellow-pop);
+  color: #032b73;
+}
+
+/* Skills Pills */
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skill-pill {
+  background: #0a1931;
+  border: 2px solid var(--white);
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Form Pesan Cepat */
+.message-card {
+  background: var(--dark-card);
+  border: 2px solid var(--white);
+  border-radius: 16px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.message-card label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--yellow-pop);
+}
+
+.message-card input,
+.message-card select,
+.message-card textarea {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.95);
+  color: #0a1931;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--yellow-pop);
+  color: #032b73;
+  font-weight: 700;
+  padding: 0.7rem 1.3rem;
+  border-radius: 10px;
+  border: 3px solid var(--white);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease;
+  z-index: 99;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsif Mobile */
+@media (max-width: 860px) {
+  .hero-grid, .page2-grid {
+    grid-template-columns: 1fr;
+  }
+  .sticker-frame {
+    width: 245px;
+    height: 305px;
+  }
+  .biodata-grid {
+    grid-template-columns: 1fr;
+  }
+  .bio-card.full-width {
+    grid-column: span 1;
+  }
+}
